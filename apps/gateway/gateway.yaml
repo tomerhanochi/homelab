@@ -37,7 +37,6 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: jellyfin
-    # SSH has no hostname-based routing; this port is dedicated to rclone.
     - name: sftp
       protocol: TCP
       port: 22
@@ -92,20 +91,6 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: qbittorrent
-    - name: sftpgo
-      hostname: files.tomerhanochi.com
-      protocol: HTTPS
-      port: 443
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: sftpgo-tls
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              kubernetes.io/metadata.name: sftpgo
     - name: slskd
       hostname: soulseek.tomerhanochi.com
       protocol: HTTPS
