@@ -13,7 +13,6 @@ resources:
   - cert-manager.yaml
   - gateway.yaml
   - authentik.yaml
-  - forgejo.yaml
   - headlamp.yaml
   - jellyfin.yaml
   - kavita.yaml

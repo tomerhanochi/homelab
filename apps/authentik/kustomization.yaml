@@ -25,7 +25,6 @@ configMapGenerator:
       - blueprints/flow-authentication.yaml
       - blueprints/apps-filebrowser.yaml
       - blueprints/apps-slskd.yaml
-      - blueprints/apps-forgejo.yaml
       - blueprints/apps-headlamp.yaml
       - blueprints/apps-jellyfin.yaml
       - blueprints/apps-kavita.yaml
@@ -45,7 +44,6 @@ secretGenerator:
     namespace: authentik
     type: Opaque
     files:
-      - FORGEJO_CLIENT_SECRET=client-secrets/forgejo.sops.txt
       - HEADLAMP_CLIENT_SECRET=client-secrets/headlamp.sops.txt
       - JELLYFIN_CLIENT_SECRET=client-secrets/jellyfin.sops.txt
       - KAVITA_CLIENT_SECRET=client-secrets/kavita.sops.txt
