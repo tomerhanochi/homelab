@@ -9,7 +9,8 @@ spec:
     matchLabels:
       app.kubernetes.io/name: rclone
   ingress:
-    - fromEntities: [ingress]
+    # TCPRoute forwards directly, retaining the external source identity.
+    - fromEntities: [ingress, world]
       toPorts:
         - ports:
             - port: "2022"
