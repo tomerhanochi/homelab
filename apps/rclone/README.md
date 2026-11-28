@@ -2,7 +2,7 @@
 
 The SFTP server exposes the existing books, movies, music and shows directories at
 `sftp.tomerhanochi.com`. Connect with an SFTP client and an authorized SSH private
-key; `tomer` can be used as the login name. The simple authorized-keys mode grants
+key; `tomer_hanochi` can be used as the login name. The simple authorized-keys mode grants
 every listed key access to the same directories; it does not enforce a username or
 provide separate user accounts.
 
