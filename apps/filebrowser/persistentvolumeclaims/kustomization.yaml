@@ -8,3 +8,6 @@ resources:
   - music.yaml
   - shows.yaml
   - config.yaml
+  - sftpgo-state.yaml
+  - sftpgo-data.yaml
+  - sftpgo-backups.yaml

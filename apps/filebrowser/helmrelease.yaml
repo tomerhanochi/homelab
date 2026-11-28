@@ -44,27 +44,6 @@ spec:
           - ALL
       seccompProfile:
         type: RuntimeDefault
-    initContainers:
-      - name: prepare-state
-        image: docker.io/drakkan/sftpgo:v2.7.6
-        command:
-          - sh
-          - "-ec"
-          - mkdir -p /state/sftpgo-home /state/sftpgo-data /state/sftpgo-backups
-        volumeMounts:
-          - name: state
-            mountPath: "/state"
-        securityContext:
-          runAsNonRoot: true
-          runAsUser: 1000
-          runAsGroup: 1000
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
-          capabilities:
-            drop:
-              - ALL
-          seccompProfile:
-            type: RuntimeDefault
     envVars:
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__CONFIG_URL
         value: https://sso.tomerhanochi.com/application/o/filebrowser/
@@ -109,19 +88,22 @@ spec:
           claimName: filebrowser-books
       - name: state
         persistentVolumeClaim:
-          claimName: filebrowser-config
+          claimName: sftpgo-state
+      - name: data
+        persistentVolumeClaim:
+          claimName: sftpgo-data
+      - name: backups
+        persistentVolumeClaim:
+          claimName: sftpgo-backups
       - name: tmp
         emptyDir: {}
     volumeMounts:
       - name: state
         mountPath: "/var/lib/sftpgo"
-        subPath: sftpgo-home
-      - name: state
+      - name: data
         mountPath: "/srv/sftpgo/data"
-        subPath: sftpgo-data
-      - name: state
+      - name: backups
         mountPath: "/srv/sftpgo/backups"
-        subPath: sftpgo-backups
       - name: shows
         mountPath: "/media/shows"
       - name: movies

@@ -1,6 +1,5 @@
 ---
-# Existing File Browser state and SFTPGo state. Separate subdirectories keep
-# the SFTPGo database and host keys outside user home directories.
+# Retain the old File Browser database until it is no longer needed.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
