@@ -20,6 +20,7 @@ resources:
   - qbittorrent.yaml
   - filebrowser.yaml
   - sftpgo.yaml
+  - rclone.yaml
   - slskd.yaml
   - wealthfolio.yaml
   - tailscale-operator.yaml
