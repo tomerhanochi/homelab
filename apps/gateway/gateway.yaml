@@ -37,32 +37,6 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: jellyfin
-    - name: forgejo
-      hostname: git.tomerhanochi.com
-      protocol: HTTPS
-      port: 443
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: forgejo-tls
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              kubernetes.io/metadata.name: forgejo
-    # Raw TCP for forgejo git-over-SSH (git clone ssh://git@git.tomerhanochi.com).
-    - name: forgejo-ssh
-      protocol: TCP
-      port: 22
-      allowedRoutes:
-        kinds:
-          - kind: TCPRoute
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              kubernetes.io/metadata.name: forgejo
     - name: kavita
       hostname: kavita.tomerhanochi.com
       protocol: HTTPS
