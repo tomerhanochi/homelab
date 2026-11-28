@@ -23,6 +23,7 @@ spec:
 
     config:
       baseURL: ""
+      watchPlugins: true
       # OIDC/SSO login against authentik. Headlamp forwards the OIDC id_token to the
       # kube-apiserver, which trusts the same authentik issuer; authorization is via
       # cluster RBAC bound to oidc: users/groups.
@@ -34,6 +35,24 @@ spec:
           enabled: true
           name: headlamp-oidc
           hasScopes: true
+
+    # The sidecar installs pinned plugin versions into a shared emptyDir.
+    pluginsManager:
+      enabled: true
+      baseImage: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+      version: 0.1.1
+      configContent: |
+        plugins:
+          - name: flux
+            source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
+            version: 0.7.0
+      resources:
+        requests:
+          cpu: 25m
+          memory: 64Mi
+        limits:
+          cpu: 500m
+          memory: 256Mi
 
     # Headlamp acts purely as an OIDC proxy — every Kubernetes call carries the
     # user's own token — so its ServiceAccount needs no cluster permissions. Drop
