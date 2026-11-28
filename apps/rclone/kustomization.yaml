@@ -15,7 +15,6 @@ secretGenerator:
     files:
       - authorized_keys=authorized-keys.sops.txt
       - host_key=host-key.sops.txt
-      - host_ecdsa=host-ecdsa.sops.txt
 labels:
   - pairs:
       app.kubernetes.io/part-of: rclone

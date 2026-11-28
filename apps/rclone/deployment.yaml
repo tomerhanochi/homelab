@@ -29,7 +29,6 @@ spec:
             - --addr=:2022
             - --authorized-keys=/keys/authorized_keys
             - --key=/keys/host_key
-            - --key=/keys/host_ecdsa
             - --dir-cache-time=10s
           ports:
             - name: sftp
