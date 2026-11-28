@@ -77,8 +77,7 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: headlamp
-    # Apps behind oauth2-proxy (qbittorrent, SFTPGo) route to a per-namespace
-    # oauth2-proxy rather than the app: Cilium Gateway has no forward-auth on stable.
+    # qBittorrent uses oauth2-proxy because it has no native OIDC.
     - name: qbittorrent
       hostname: torrent.tomerhanochi.com
       protocol: HTTPS

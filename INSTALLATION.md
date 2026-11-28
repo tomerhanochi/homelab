@@ -97,20 +97,22 @@ be configured through their own UI. Each OIDC client secret is committed
 sops -d apps/authentik/client-secrets/jellyfin.sops.txt
 ```
 
-**qBittorrent** (`https://torrent.tomerhanochi.com`) and **SFTPGo**
-(`https://files.tomerhanochi.com`) sit behind oauth2-proxy and require membership
-in `qbittorrent-users` and `filebrowser-users`, respectively.
+**qBittorrent** (`https://torrent.tomerhanochi.com`) uses oauth2-proxy for
+Authentik login. SFTPGo (`https://files.tomerhanochi.com`) uses native Authentik
+OIDC; its existing Authentik application is restricted to `homelab-admins`.
 
-For SFTPGo, open `https://files.tomerhanochi.com/web/admin` after signing in to
-Authentik and create the initial SFTPGo administrator. Create SFTPGo users with
-passwords or SSH public keys; Authentik accounts are not automatically imported,
-and the web interface also requires an SFTPGo login. Configure each user's home
-directory and permissions, and add virtual folders mapping `/media/shows`,
-`/media/movies`, `/media/music`, and `/media/books` to the desired user paths.
-Existing File Browser users and permissions are not migrated. Connect using
-`sftp <username>@sftp.tomerhanochi.com` after the TCPRoute is accepted and DNS
-is published. The SFTP host keys and SFTPGo database persist on the existing
-configuration claim. Back up that claim before migration and retain its contents.
+Open `https://files.tomerhanochi.com/web/admin` to create the first SFTPGo
+administrator. The installation code is the existing Authentik client secret:
+`sops -d apps/authentik/client-secrets/filebrowser.sops.txt`. Create SFTPGo
+admin and user accounts whose usernames match the Authentik `preferred_username`
+to enable their web OIDC login. The local admin login remains available for recovery.
+Create users with passwords or SSH public keys for SFTP; OIDC authenticates web
+sessions only. Configure each user's home and permissions, and add virtual folders
+mapping `/media/shows`, `/media/movies`, `/media/music`, and `/media/books` to
+the desired user paths. File Browser users and permissions are not migrated.
+Connect using `sftp <username>@sftp.tomerhanochi.com` after DNS is published.
+SFTPGo's database and SSH host keys persist on the existing configuration claim;
+back up the claim before migration.
 
 #### Jellyfin
 

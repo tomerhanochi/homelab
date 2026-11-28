@@ -33,7 +33,7 @@ repo.
 | **immich** | Photos and videos, Authentik SSO, machine learning disabled |
 | **kavita** | Reading server (books/manga/comics) |
 | **qbittorrent** | Torrent client, egress via ProtonVPN (gluetun sidecar), SSO via oauth2-proxy |
-| **sftpgo** | Web file manager and SFTP server, web access via oauth2-proxy |
+| **sftpgo** | Web file manager and SFTP server, web access via Authentik OIDC |
 | **wealthfolio** | Personal finance and portfolio tracker (Authentik SSO) |
 
 ## Layout
