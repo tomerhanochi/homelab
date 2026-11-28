@@ -112,7 +112,7 @@ mapping `/media/shows`, `/media/movies`, `/media/music`, and `/media/books` to
 the desired user paths. File Browser users and permissions are not migrated.
 Connect using `sftp <username>@sftp.tomerhanochi.com` after DNS is published.
 SFTPGo's database and SSH host keys, user homes, and backups each use a separate
-new claim. The File Browser deployment and its configuration claim remain in place.
+new claim. The old File Browser configuration claim is retained in its original namespace.
 
 #### Jellyfin
 

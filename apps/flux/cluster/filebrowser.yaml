@@ -8,7 +8,8 @@ spec:
   interval: 10m
   retryInterval: 1m
   timeout: 5m
-  path: ./apps/filebrowser
+  # Keep this Flux identity so pruning retains the namespace and database PVC.
+  path: ./apps/retained-filebrowser-data
   prune: true
   wait: true
   force: true
