@@ -49,6 +49,9 @@ spec:
           - name: cert-manager
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_cert-manager
             version: 0.1.1
+          - name: cnpg
+            source: https://artifacthub.io/packages/headlamp/cnpg-headlamp-plugin/cnpg-headlamp-plugin
+            version: 0.1.7
       resources:
         requests:
           cpu: 25m
