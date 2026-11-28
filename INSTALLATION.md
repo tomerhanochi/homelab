@@ -98,21 +98,25 @@ sops -d apps/authentik/client-secrets/jellyfin.sops.txt
 ```
 
 **qBittorrent** (`https://torrent.tomerhanochi.com`) uses oauth2-proxy for
-Authentik login. SFTPGo (`https://files.tomerhanochi.com`) uses native Authentik
-OIDC; its existing Authentik application is restricted to `homelab-admins`.
+Authentik login.
 
-Open `https://files.tomerhanochi.com/web/admin` to create the first SFTPGo
-administrator. The installation code is the existing Authentik client secret:
-`sops -d apps/authentik/client-secrets/sftpgo.sops.txt`. Create SFTPGo
-admin and user accounts whose usernames match the Authentik `email` claim (`<username>@homelab.internal`)
-to enable their web OIDC login. The local admin login remains available for recovery.
-Create users with passwords or SSH public keys for SFTP; OIDC authenticates web
-sessions only. Configure each user's home and permissions, and add virtual folders
-mapping `/media/shows`, `/media/movies`, `/media/music`, and `/media/books` to
-the desired user paths. File Browser users and permissions are not migrated.
-Connect using `sftp <username>@sftp.tomerhanochi.com` after DNS is published.
-SFTPGo's database and SSH host keys, user homes, and backups each use a separate
-new claim. The File Browser deployment and its configuration claim remain in place.
+**Copyparty trial:** `https://files.tomerhanochi.com` signs in through
+Authentik, restricted to `homelab-admins`. It exposes the existing media folders.
+SFTP uses a separate, key-only account named `tomer`. After Flux reconciles,
+retrieve the generated private key from the cluster and restrict its permissions:
+
+```bash
+umask 077
+kubectl -n copyparty get secret copyparty-sftp-tomer \
+  -o jsonpath='{.data.id_ed25519}' | base64 -d > copyparty-tomer.key
+sftp -i copyparty-tomer.key tomer@sftp.tomerhanochi.com
+```
+
+To add another SFTP user, define that user's public key and folder permissions in
+`apps/copyparty/copyparty.conf` and their account in the encrypted accounts file.
+The web proxy forwards the authenticated username to Copyparty; the network policy
+allows only the proxy to reach the web port. Copyparty's host keys persist in the
+`copyparty-state` claim. The SFTPGo deployment and data remain available for rollback.
 
 #### Jellyfin
 

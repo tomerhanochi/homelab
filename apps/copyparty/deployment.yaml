@@ -1,0 +1,101 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: copyparty
+  namespace: copyparty
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: copyparty
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: copyparty
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: copyparty
+          image: ghcr.io/9001/copyparty-ac:1.20.28@sha256:51a1d94524902a3cad9f0c1ac70f8111a89e1d9bd4f1426aed83429bfd07cf3b  # yamllint disable-line rule:line-length
+          args: ["-c", "/config/copyparty.conf", "-c", "/accounts/accounts.conf"]
+          env:
+            - name: XDG_CONFIG_HOME
+              value: /state
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          ports:
+            - name: http
+              containerPort: 3923
+            - name: sftp
+              containerPort: 3922
+          readinessProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: accounts
+              mountPath: /accounts
+              readOnly: true
+            - name: state
+              mountPath: /state
+            - name: tmp
+              mountPath: /tmp
+            - name: shows
+              mountPath: /media/shows
+            - name: movies
+              mountPath: /media/movies
+            - name: music
+              mountPath: /media/music
+            - name: books
+              mountPath: /media/books
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: 25m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: config
+          configMap:
+            name: copyparty-config
+        - name: accounts
+          secret:
+            secretName: copyparty-accounts
+        - name: state
+          persistentVolumeClaim:
+            claimName: copyparty-state
+        - name: tmp
+          emptyDir: {}
+        - name: shows
+          persistentVolumeClaim:
+            claimName: copyparty-shows
+        - name: movies
+          persistentVolumeClaim:
+            claimName: copyparty-movies
+        - name: music
+          persistentVolumeClaim:
+            claimName: copyparty-music
+        - name: books
+          persistentVolumeClaim:
+            claimName: copyparty-books

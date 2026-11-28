@@ -1,0 +1,33 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - persistentvolumes
+  - persistentvolumeclaims
+  - deployment.yaml
+  - service.yaml
+  - oauth2-proxy
+  - route.yaml
+  - sftp-route.yaml
+  - networkpolicies
+configMapGenerator:
+  - name: copyparty-config
+    namespace: copyparty
+    files:
+      - copyparty.conf
+secretGenerator:
+  - name: copyparty-accounts
+    namespace: copyparty
+    files:
+      - accounts.conf=accounts.sops.txt
+  # Private key is for the client only; it is not mounted into the server.
+  - name: copyparty-sftp-tomer
+    namespace: copyparty
+    files:
+      - id_ed25519=sftp-tomer.sops.txt
+    options:
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: copyparty

@@ -1,0 +1,18 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TCPRoute
+metadata:
+  name: copyparty-sftp
+  namespace: copyparty
+  annotations:
+    external-dns.kubernetes.io/hostname: sftp.tomerhanochi.com
+    external-dns.kubernetes.io/cloudflare-proxied: "false"
+spec:
+  parentRefs:
+    - name: default
+      namespace: gateway
+      sectionName: sftp
+  rules:
+    - backendRefs:
+        - name: copyparty
+          port: 3922

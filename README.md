@@ -34,6 +34,7 @@ repo.
 | **kavita** | Reading server (books/manga/comics) |
 | **qbittorrent** | Torrent client, egress via ProtonVPN (gluetun sidecar), SSO via oauth2-proxy |
 | **filebrowser** | Web file manager (retained during migration) |
+| **copyparty** | File manager with Authentik web access and SFTP |
 | **sftpgo** | Web file manager and SFTP server, web access via Authentik OIDC |
 | **wealthfolio** | Personal finance and portfolio tracker (Authentik SSO) |
 
