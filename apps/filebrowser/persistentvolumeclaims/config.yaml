@@ -1,5 +1,6 @@
 ---
-# Retain the old File Browser database until it is no longer needed.
+# filebrowser's own state (the SQLite database). Kept on its own volume so it is
+# never exposed in the file UI.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
