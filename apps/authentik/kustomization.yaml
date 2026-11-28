@@ -24,6 +24,7 @@ configMapGenerator:
       - blueprints/flow-enrollment-invitation-generation.yaml
       - blueprints/flow-authentication.yaml
       - blueprints/apps-filebrowser.yaml
+      - blueprints/apps-sftpgo.yaml
       - blueprints/apps-slskd.yaml
       - blueprints/apps-headlamp.yaml
       - blueprints/apps-jellyfin.yaml
@@ -50,6 +51,7 @@ secretGenerator:
       - IMMICH_CLIENT_SECRET=client-secrets/immich.sops.txt
       - QBITTORRENT_CLIENT_SECRET=client-secrets/qbittorrent.sops.txt
       - FILEBROWSER_CLIENT_SECRET=client-secrets/filebrowser.sops.txt
+      - SFTPGO_CLIENT_SECRET=client-secrets/sftpgo.sops.txt
       - SLSKD_CLIENT_SECRET=client-secrets/slskd.sops.txt
       - WEALTHFOLIO_CLIENT_SECRET=client-secrets/wealthfolio.sops.txt
     options:

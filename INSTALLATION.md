@@ -103,8 +103,8 @@ OIDC; its existing Authentik application is restricted to `homelab-admins`.
 
 Open `https://files.tomerhanochi.com/web/admin` to create the first SFTPGo
 administrator. The installation code is the existing Authentik client secret:
-`sops -d apps/authentik/client-secrets/filebrowser.sops.txt`. Create SFTPGo
-admin and user accounts whose usernames match the Authentik `preferred_username`
+`sops -d apps/authentik/client-secrets/sftpgo.sops.txt`. Create SFTPGo
+admin and user accounts whose usernames match the Authentik `email` claim (`<username>@homelab.internal`)
 to enable their web OIDC login. The local admin login remains available for recovery.
 Create users with passwords or SSH public keys for SFTP; OIDC authenticates web
 sessions only. Configure each user's home and permissions, and add virtual folders
@@ -112,7 +112,7 @@ mapping `/media/shows`, `/media/movies`, `/media/music`, and `/media/books` to
 the desired user paths. File Browser users and permissions are not migrated.
 Connect using `sftp <username>@sftp.tomerhanochi.com` after DNS is published.
 SFTPGo's database and SSH host keys, user homes, and backups each use a separate
-new claim. The old `filebrowser-config` claim remains in place for later review.
+new claim. The File Browser deployment and its configuration claim remain in place.
 
 #### Jellyfin
 

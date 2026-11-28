@@ -3,7 +3,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: sftpgo
-  namespace: filebrowser
+  namespace: sftpgo
 spec:
   interval: 1h
   url: oci://ghcr.io/sftpgo/helm-charts/sftpgo

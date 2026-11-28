@@ -3,7 +3,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: sftpgo
-  namespace: filebrowser
+  namespace: sftpgo
 spec:
   interval: 30m
   chartRef:
@@ -46,9 +46,9 @@ spec:
         type: RuntimeDefault
     envVars:
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__CONFIG_URL
-        value: https://sso.tomerhanochi.com/application/o/filebrowser/
+        value: https://sso.tomerhanochi.com/application/o/sftpgo/
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__CLIENT_ID
-        value: filebrowser
+        value: sftpgo
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__CLIENT_SECRET
         valueFrom:
           secretKeyRef:
@@ -57,7 +57,7 @@ spec:
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__REDIRECT_BASE_URL
         value: https://files.tomerhanochi.com
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__USERNAME_FIELD
-        value: preferred_username
+        value: email
       - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__IMPLICIT_ROLES
         value: 'true'
       - name: SFTPGO_HTTPD__SETUP__INSTALLATION_CODE
@@ -76,16 +76,16 @@ spec:
     volumes:
       - name: shows
         persistentVolumeClaim:
-          claimName: filebrowser-shows
+          claimName: sftpgo-shows
       - name: movies
         persistentVolumeClaim:
-          claimName: filebrowser-movies
+          claimName: sftpgo-movies
       - name: music
         persistentVolumeClaim:
-          claimName: filebrowser-music
+          claimName: sftpgo-music
       - name: books
         persistentVolumeClaim:
-          claimName: filebrowser-books
+          claimName: sftpgo-books
       - name: state
         persistentVolumeClaim:
           claimName: sftpgo-state
@@ -138,7 +138,7 @@ spec:
           parentRefs:
             - name: default
               namespace: gateway
-              sectionName: filebrowser
+              sectionName: sftpgo
       tcpRoutes:
         sftp:
           enabled: true

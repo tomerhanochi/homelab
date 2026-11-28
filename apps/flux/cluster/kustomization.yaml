@@ -19,6 +19,7 @@ resources:
   - immich.yaml
   - qbittorrent.yaml
   - filebrowser.yaml
+  - sftpgo.yaml
   - slskd.yaml
   - wealthfolio.yaml
   - tailscale-operator.yaml
