@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: external-dns
-      version: "1.21.1"
+      version: "1.24.0"
       sourceRef:
         kind: HelmRepository
         name: external-dns
@@ -25,9 +25,10 @@ spec:
       - gateway-tcproute
     domainFilters:
       - tomerhanochi.com
-    zoneIdFilters:
-      - 9ef59cbb1bf2c9f8de74829f8148a9e7
+    extraArgs:
+      - --zone-id-filter=9ef59cbb1bf2c9f8de74829f8148a9e7
 
+    policy: upsert-only
     registry: txt
     txtOwnerId: homelab
     txtPrefix: externaldns-
