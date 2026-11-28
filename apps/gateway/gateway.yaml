@@ -48,7 +48,7 @@ spec:
           from: Selector
           selector:
             matchLabels:
-              kubernetes.io/metadata.name: filebrowser
+              kubernetes.io/metadata.name: sftpgo
     - name: kavita
       hostname: kavita.tomerhanochi.com
       protocol: HTTPS
@@ -92,20 +92,20 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: qbittorrent
-    - name: filebrowser
+    - name: sftpgo
       hostname: files.tomerhanochi.com
       protocol: HTTPS
       port: 443
       tls:
         mode: Terminate
         certificateRefs:
-          - name: filebrowser-tls
+          - name: sftpgo-tls
       allowedRoutes:
         namespaces:
           from: Selector
           selector:
             matchLabels:
-              kubernetes.io/metadata.name: filebrowser
+              kubernetes.io/metadata.name: sftpgo
     - name: slskd
       hostname: soulseek.tomerhanochi.com
       protocol: HTTPS

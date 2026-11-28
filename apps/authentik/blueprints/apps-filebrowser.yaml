@@ -19,7 +19,7 @@ entries:
         - refresh_token
       redirect_uris:
         - matching_mode: strict
-          url: https://files.tomerhanochi.com/web/oidc/redirect
+          url: https://files.tomerhanochi.com/oauth2/callback
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, openid]]
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, profile]]
@@ -29,7 +29,7 @@ entries:
     id: application
     identifiers:
       slug: filebrowser
-      name: SFTPGo
+      name: Filebrowser
     attrs:
       provider: !KeyOf provider
       meta_launch_url: https://files.tomerhanochi.com

@@ -1,0 +1,24 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - persistentvolumes
+  - persistentvolumeclaims
+  - ocirepository.yaml
+  - helmrelease.yaml
+  - networkpolicies
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: sftpgo
+
+# Authentik client secret shared with the SFTPGo provider.
+secretGenerator:
+  - name: sftpgo-oidc
+    namespace: sftpgo
+    files:
+      - client-secret=../authentik/client-secrets/sftpgo.sops.txt
+    options:
+      disableNameSuffixHash: true
