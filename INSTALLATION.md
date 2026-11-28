@@ -97,12 +97,20 @@ be configured through their own UI. Each OIDC client secret is committed
 sops -d apps/authentik/client-secrets/jellyfin.sops.txt
 ```
 
-**qBittorrent** (`https://torrent.tomerhanochi.com`) and **filebrowser**
-(`https://files.tomerhanochi.com`) sit behind an oauth2-proxy that authenticates
-against authentik, so they need no OIDC setup — just add users to the
-`qbittorrent-users` / `filebrowser-users` groups. filebrowser auto-creates each
-user on first login (promote one with `filebrowser users update <name> --perm.admin`
-if you need the settings UI).
+**qBittorrent** (`https://torrent.tomerhanochi.com`) and **SFTPGo**
+(`https://files.tomerhanochi.com`) sit behind oauth2-proxy and require membership
+in `qbittorrent-users` and `filebrowser-users`, respectively.
+
+For SFTPGo, open `https://files.tomerhanochi.com/web/admin` after signing in to
+Authentik and create the initial SFTPGo administrator. Create SFTPGo users with
+passwords or SSH public keys; Authentik accounts are not automatically imported,
+and the web interface also requires an SFTPGo login. Configure each user's home
+directory and permissions, and add virtual folders mapping `/media/shows`,
+`/media/movies`, `/media/music`, and `/media/books` to the desired user paths.
+Existing File Browser users and permissions are not migrated. Connect using
+`sftp <username>@sftp.tomerhanochi.com` after the TCPRoute is accepted and DNS
+is published. The SFTP host keys and SFTPGo database persist on the existing
+configuration claim. Back up that claim before migration and retain its contents.
 
 #### Jellyfin
 

@@ -1,18 +1,10 @@
 ---
-# filebrowser has no native OIDC, so auth is delegated to the in-namespace
-# oauth2-proxy via proxy-header auth. In reverse-proxy mode oauth2-proxy forwards the
-# identity to the upstream as X-Forwarded-* (via pass_user_headers, default true) — the
-# X-Auth-Request-* headers only exist as response headers for nginx auth_request mode,
-# so filebrowser must trust X-Forwarded-Preferred-Username, not X-Auth-Request-*.
-# filebrowser trusts this header and auto-creates the user as a non-admin; promote with
-# `filebrowser users update <name> --perm.admin` for the settings UI.
-#
-# SECURITY: filebrowser trusts the auth header blindly (CVE-2026-54089), so its
-# Service is never routed from the Gateway and only oauth2-proxy can reach it.
+# Keep the existing namespace and claims so Flux does not remove the media or
+# File Browser state during migration. SFTPGo stores its own state separately.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: filebrowser
+  name: sftpgo
   namespace: filebrowser
 spec:
   replicas: 1
@@ -20,29 +12,21 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: filebrowser
+      app.kubernetes.io/name: sftpgo
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: filebrowser
+        app.kubernetes.io/name: sftpgo
     spec:
       securityContext:
         fsGroup: 1000
-      # Initialise the DB (once) and (re)assert proxy auth on every start, so the
-      # auth config is declarative and survives DB restores.
       initContainers:
-        - name: init-config
-          image: docker.io/filebrowser/filebrowser:v2.63.18@sha256:c4c627f687668c5a02ab410d8473712c77be7f1f0ea4f8d624d2a1392c495e76  # yamllint disable-line rule:line-length
-          command:
-            - sh
-            - -euc
-            - |
-              DB=/database/filebrowser.db
-              [ -f "$DB" ] || filebrowser -d "$DB" config init
-              filebrowser -d "$DB" config set --auth.method=proxy --auth.header=X-Forwarded-Preferred-Username
+        - name: prepare-state
+          image: docker.io/drakkan/sftpgo:v2.7.6
+          command: ["sh", "-ec", "mkdir -p /state/sftpgo-home /state/sftpgo-data /state/sftpgo-backups"]
           volumeMounts:
             - name: config
-              mountPath: /database
+              mountPath: /state
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
@@ -50,38 +34,41 @@ spec:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
-              drop:
-                - ALL
+              drop: [ALL]
             seccompProfile:
               type: RuntimeDefault
       containers:
-        - name: filebrowser
-          image: docker.io/filebrowser/filebrowser:v2.63.18@sha256:c4c627f687668c5a02ab410d8473712c77be7f1f0ea4f8d624d2a1392c495e76  # yamllint disable-line rule:line-length
-          # Port 8080 (not 80): a non-root uid with all caps dropped cannot bind a
-          # privileged port.
-          args:
-            - -d
-            - /database/filebrowser.db
-            - -r
-            - /srv
-            - -a
-            - 0.0.0.0
-            - -p
-            - "8080"
+        - name: sftpgo
+          image: docker.io/drakkan/sftpgo:v2.7.6
           ports:
             - name: http
               containerPort: 8080
+            - name: sftp
+              containerPort: 2022
+          readinessProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
           volumeMounts:
-            - name: data
-              mountPath: /srv/shows
-            - name: movies
-              mountPath: /srv/movies
-            - name: music
-              mountPath: /srv/music
-            - name: books
-              mountPath: /srv/books
             - name: config
-              mountPath: /database
+              mountPath: /var/lib/sftpgo
+              subPath: sftpgo-home
+            - name: config
+              mountPath: /srv/sftpgo/data
+              subPath: sftpgo-data
+            - name: config
+              mountPath: /srv/sftpgo/backups
+              subPath: sftpgo-backups
+            - name: shows
+              mountPath: /media/shows
+            - name: movies
+              mountPath: /media/movies
+            - name: music
+              mountPath: /media/music
+            - name: books
+              mountPath: /media/books
             - name: tmp
               mountPath: /tmp
           securityContext:
@@ -91,8 +78,7 @@ spec:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
-              drop:
-                - ALL
+              drop: [ALL]
             seccompProfile:
               type: RuntimeDefault
           resources:
@@ -103,7 +89,7 @@ spec:
               cpu: 500m
               memory: 256Mi
       volumes:
-        - name: data
+        - name: shows
           persistentVolumeClaim:
             claimName: filebrowser-shows
         - name: movies

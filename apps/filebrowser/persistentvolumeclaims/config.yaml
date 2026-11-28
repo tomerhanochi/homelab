@@ -1,6 +1,6 @@
 ---
-# filebrowser's own state (the SQLite database). Kept on its own volume so it is
-# never exposed in the file UI.
+# Existing File Browser state and SFTPGo state. Separate subdirectories keep
+# the SFTPGo database and host keys outside user home directories.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

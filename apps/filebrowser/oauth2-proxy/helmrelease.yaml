@@ -1,6 +1,6 @@
 ---
-# oauth2-proxy fronting filebrowser: authenticates against authentik via OIDC, then
-# proxies to the internal filebrowser Service. Release name is "oauth2-proxy" so the
+# oauth2-proxy fronting SFTPGo: authenticates against authentik via OIDC, then
+# proxies to the internal SFTPGo Service. Release name is "oauth2-proxy" so the
 # chart's fullname (and the Service the HTTPRoute targets) is exactly "oauth2-proxy".
 #
 # Temporary shim until Cilium 1.20 native forward-auth; delete this app's oauth2-*
@@ -37,7 +37,7 @@ spec:
         provider = "oidc"
         oidc_issuer_url = "https://sso.tomerhanochi.com/application/o/filebrowser/"
         redirect_url = "https://files.tomerhanochi.com/oauth2/callback"
-        upstreams = [ "http://filebrowser.filebrowser.svc:8080" ]
+        upstreams = [ "http://sftpgo.filebrowser.svc:8080" ]
         scope = "openid profile email"
         email_domains = [ "*" ]
         cookie_secure = true

@@ -1,6 +1,5 @@
 ---
-# Public entrypoint for filebrowser. Points at the oauth2-proxy Service, NOT
-# filebrowser — filebrowser is never exposed directly (it trusts the auth header).
+# Public web entrypoint for SFTPGo, protected by oauth2-proxy.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

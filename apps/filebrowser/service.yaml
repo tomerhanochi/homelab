@@ -1,15 +1,16 @@
 ---
-# Internal only — reached solely by the in-namespace oauth2-proxy, never the
-# Gateway (see route.yaml).
 apiVersion: v1
 kind: Service
 metadata:
-  name: filebrowser
+  name: sftpgo
   namespace: filebrowser
 spec:
   selector:
-    app.kubernetes.io/name: filebrowser
+    app.kubernetes.io/name: sftpgo
   ports:
     - name: http
       port: 8080
-      targetPort: 8080
+      targetPort: http
+    - name: sftp
+      port: 2022
+      targetPort: sftp
