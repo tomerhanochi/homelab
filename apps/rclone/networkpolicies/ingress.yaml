@@ -1,0 +1,16 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: rclone-gateway
+  namespace: rclone
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: rclone
+  ingress:
+    - fromEntities: [ingress]
+      toPorts:
+        - ports:
+            - port: "2022"
+              protocol: TCP
