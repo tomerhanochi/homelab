@@ -37,6 +37,18 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: jellyfin
+    # SSH has no hostname-based routing; this port is dedicated to SFTPGo.
+    - name: sftp
+      protocol: TCP
+      port: 22
+      allowedRoutes:
+        kinds:
+          - kind: TCPRoute
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: filebrowser
     - name: kavita
       hostname: kavita.tomerhanochi.com
       protocol: HTTPS
@@ -65,8 +77,7 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: headlamp
-    # Apps with no native OIDC (qbittorrent, filebrowser) route to a per-namespace
-    # oauth2-proxy rather than the app: Cilium Gateway has no forward-auth on stable.
+    # qBittorrent uses oauth2-proxy because it has no native OIDC.
     - name: qbittorrent
       hostname: torrent.tomerhanochi.com
       protocol: HTTPS

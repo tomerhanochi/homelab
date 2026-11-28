@@ -1,7 +1,4 @@
 ---
-# Only the oauth2-proxy pod is gateway-facing; filebrowser itself is reachable
-# only intra-namespace (from oauth2-proxy) via ingress-allow-intra-namespace,
-# which is what keeps its trusted auth header un-forgeable (CVE-2026-54089).
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -10,11 +7,28 @@ metadata:
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: oauth2-proxy
+      app.kubernetes.io/name: sftpgo
   ingress:
     - fromEntities:
         - ingress
       toPorts:
         - ports:
-            - port: "4180"
+            - port: "8080"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ingress-allow-sftp
+  namespace: filebrowser
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: sftpgo
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "2022"
               protocol: TCP

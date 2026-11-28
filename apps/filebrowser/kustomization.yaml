@@ -6,12 +6,19 @@ resources:
   - namespace.yaml
   - persistentvolumes
   - persistentvolumeclaims
-  - deployment.yaml
-  - service.yaml
-  - oauth2-proxy
-  - route.yaml
+  - ocirepository.yaml
+  - helmrelease.yaml
   - networkpolicies
 
 labels:
   - pairs:
       app.kubernetes.io/part-of: filebrowser
+
+# Reuse the existing Authentik client secret during the migration.
+secretGenerator:
+  - name: sftpgo-oidc
+    namespace: filebrowser
+    files:
+      - client-secret=../authentik/client-secrets/filebrowser.sops.txt
+    options:
+      disableNameSuffixHash: true

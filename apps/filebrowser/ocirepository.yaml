@@ -1,0 +1,12 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: sftpgo
+  namespace: filebrowser
+spec:
+  interval: 1h
+  url: oci://ghcr.io/sftpgo/helm-charts/sftpgo
+  ref:
+    tag: 0.48.0
+    digest: sha256:4bde21dbd935a627d06a4eca7cfae3f61d967ef9f4a0e600027aea1475c60a87
